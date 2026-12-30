@@ -42,9 +42,14 @@ Simple Web Dashboard to manage your Facebook account & Pages (React, Comment, Jo
 
 ## Run Locally (Optional)
 
-```bash
+Open **PowerShell** and run:
+
+```powershell
 git clone https://github.com/mrjahidcoder/fb-bot-heroku.git
 cd fb-bot-heroku
+python -m venv venv
+Set-ExecutionPolicy RemoteSigned
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python -m playwright install chromium
 python fb_ui.py --open
