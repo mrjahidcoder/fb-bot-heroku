@@ -1281,7 +1281,7 @@ const IC={
 
 const PREVIEW_LIMIT=6,EXPAND_STEP=60,COMMENT_PREVIEW_MAX=8,MAX_POST_IMAGES=100,MAX_ALBUM_IMAGES=10;
 let busy=false,cookiesOk=false,uid="",activeTab="log",actionMode="post",publishDest="wall",initialized=false,fastInitialized=false,antiSpamInitialized=false,currentJobId="",lastCounts={ok:0,fail:0};
-let allEntries=[],selectedSet=new Set(),showAllProfiles=false,expandedLimit=EXPAND_STEP,profileQuery="";
+let allEntries=[],selectedSet=new Set(),userTouchedSelection=false,showAllProfiles=false,expandedLimit=EXPAND_STEP,profileQuery="";
 let splitMode=localStorage.commentSplitMode==="line"?"line":"comma";
 let pubSplitMode=(["comma","line","single"].includes(localStorage.pubSplitMode))?localStorage.pubSplitMode:"comma";
 let pubPhotoMode=(["order","random","all"].includes(localStorage.pubPhotoMode))?localStorage.pubPhotoMode:"order";
@@ -1480,6 +1480,7 @@ function pageEntries(){return allEntries.filter(e=>e[0]!=="@main")}
 function selected(){return allEntries.map(e=>e[0]).filter(v=>selectedSet.has(v))}
 function currentReact(){const r=document.querySelector("#reactions input:checked");return r?r.value:""}
 function toggleAll(v){
+  userTouchedSelection=true;
   selectedSet=v?new Set(pageEntries().map(e=>e[0])):new Set();
   document.querySelectorAll("#profiles input").forEach(b=>b.checked=selectedSet.has(b.value));
   updateSeeMore();
@@ -1553,6 +1554,7 @@ function renderProfiles(){
       const l=el("label","pcard");
       const c=el("input");c.type="checkbox";c.value=v;c.checked=selectedSet.has(v);
       c.onchange=()=>{
+        userTouchedSelection=true;
         if(c.checked)selectedSet.add(v);else selectedSet.delete(v);
         updateSeeMore();update();
       };
@@ -2068,7 +2070,8 @@ async function init(){
   }
   r.profiles.forEach((p,i)=>allEntries.push([p,p,"Page",i+1]));
   if(!initialized){
-    selectedSet=new Set();
+    userTouchedSelection=false;
+    selectedSet=new Set(pageEntries().map(e=>e[0]));
     showAllProfiles=false;
     profileQuery="";
     $("psearch").value="";
@@ -2076,6 +2079,9 @@ async function init(){
   }else{
     const validIds=new Set(allEntries.map(e=>e[0]));
     selectedSet=new Set([...selectedSet].filter(v=>validIds.has(v)));
+    if(!userTouchedSelection&&selectedSet.size===0&&pageEntries().length>0){
+      selectedSet=new Set(pageEntries().map(e=>e[0]));
+    }
   }
   renderProfiles();
   initialized=true;
