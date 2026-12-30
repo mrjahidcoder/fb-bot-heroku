@@ -1,7 +1,7 @@
 {
-  "name": "page-studio-app",
+  "name": "fb-bot-heroku",
   "description": "Lightweight low-RAM Playwright Page & Account Web Dashboard with encrypted PostgreSQL persistence.",
-  "repository": "https://github.com/mrjahidcoder/page-studio-app",
+  "repository": "https://github.com/mrjahidcoder/fb-bot-heroku",
   "keywords": [
     "playwright",
     "python",
