@@ -1,15 +1,14 @@
 {
-  "name": "FB Studio",
-  "description": "Lightweight low-RAM Playwright Facebook Account & Page automation Web UI (React, Comments Queue, Join Groups, Create Wall/Group Posts with Photos) with encrypted Heroku PostgreSQL session persistence.",
-  "repository": "https://github.com/mrjahidcoder/fb-studio-heroku",
+  "name": "page-studio-app",
+  "description": "Lightweight low-RAM Playwright Page & Account Web Dashboard with encrypted PostgreSQL persistence.",
+  "repository": "https://github.com/mrjahidcoder/page-studio-app",
   "keywords": [
-    "facebook",
     "playwright",
     "python",
-    "automation",
+    "dashboard",
     "postgresql",
     "docker",
-    "heroku"
+    "container"
   ],
   "stack": "container",
   "success_url": "/health",

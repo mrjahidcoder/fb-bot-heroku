@@ -1,6 +1,6 @@
 # FB Studio — Facebook Account & Page Automation (Local & Heroku)
 
-[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/mrjahidcoder/fb-studio-heroku)
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/mrjahidcoder/page-studio-app)
 
 Lightweight, low-RAM **Playwright (Chromium)** automation dashboard and CLI for managing a Facebook account and Pages that you own. Runs seamlessly on **Heroku Container Stack** (with password login + Fernet-encrypted PostgreSQL session persistence) as well as locally on Windows, Linux, or macOS.
 
@@ -36,8 +36,8 @@ Click the **Deploy to Heroku** button at the top of this page, set `LOGIN_PASSWO
 
 ### Option B — Heroku CLI (Container Stack)
 ```bash
-git clone https://github.com/mrjahidcoder/fb-studio-heroku.git
-cd fb-studio-heroku
+git clone https://github.com/mrjahidcoder/page-studio-app.git
+cd page-studio-app
 
 heroku create your-fb-studio-app
 heroku stack:set container -a your-fb-studio-app
@@ -75,8 +75,8 @@ Open your Heroku app URL, sign in with `LOGIN_PASSWORD`, paste your Facebook coo
 ## Local Setup (Windows / Linux / macOS)
 
 ```bash
-git clone https://github.com/mrjahidcoder/fb-studio-heroku.git
-cd fb-studio-heroku
+git clone https://github.com/mrjahidcoder/page-studio-app.git
+cd page-studio-app
 pip install -r requirements.txt
 python -m playwright install chromium
 ```
