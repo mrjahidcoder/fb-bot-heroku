@@ -1,0 +1,21 @@
+# Never bundle local session secrets or runtime files into Docker images
+cookies.json
+cookies_*.json
+profiles.json
+state.json
+actions.log
+screenshots/
+browser_profile/
+.post_media/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.server_token
+.targets_*.json
+.comments_*.json
+.posts_*.json
+.post_plan_*.json
+.post_text_*.txt
+.*.tmp
+start_ui.bat

@@ -1,0 +1,56 @@
+{
+  "name": "FB Studio",
+  "description": "Lightweight low-RAM Playwright Facebook Account & Page automation Web UI (React, Comments Queue, Join Groups, Create Wall/Group Posts with Photos) with encrypted Heroku PostgreSQL session persistence.",
+  "repository": "https://github.com/mrjahidcoder/fb-studio-heroku",
+  "keywords": [
+    "facebook",
+    "playwright",
+    "python",
+    "automation",
+    "postgresql",
+    "docker",
+    "heroku"
+  ],
+  "stack": "container",
+  "success_url": "/health",
+  "addons": [
+    {
+      "plan": "heroku-postgresql:essential-0"
+    }
+  ],
+  "env": {
+    "LOGIN_PASSWORD": {
+      "description": "Password to sign in to the FB Studio web dashboard (required on Heroku to protect your cookies and Pages).",
+      "required": true
+    },
+    "SESSION_SECRET": {
+      "description": "Auto-generated secret used to Fernet-encrypt your Facebook cookies and Page cache in Heroku PostgreSQL.",
+      "generator": "secret"
+    },
+    "PROXY_URL": {
+      "description": "Optional (STRONGLY RECOMMENDED on cloud/Heroku): HTTP or SOCKS5 residential proxy URL (e.g. http://user:pass@host:port) so Facebook sees a consistent non-datacenter IP.",
+      "required": false
+    },
+    "CHROME_JS_MAX_MB": {
+      "description": "V8 JS heap limit per Chromium renderer in MB (256 for Basic 512 MB dyno; 384+ for Standard-2X 1 GB dyno).",
+      "value": "256",
+      "required": false
+    },
+    "CHROME_RENDERER_LIMIT": {
+      "description": "Max Chromium renderer processes (1 recommended for low RAM on Basic dynos).",
+      "value": "1",
+      "required": false
+    },
+    "TZ": {
+      "description": "Timezone for logs and daily stats.",
+      "value": "Asia/Dhaka",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}

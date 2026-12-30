@@ -1,0 +1,15 @@
+{
+  "headless": true,
+  "delay_min": 8,
+  "delay_max": 25,
+  "max_parallel_contexts": 2,
+  "profile_delay": [3, 7],
+  "comment_delay": [12, 25],
+  "join_delay": [8, 16],
+  "post_delay": [15, 30],
+  "typing_delay_ms": [65, 165],
+  "action_retries": 3,
+  "anti_spam": true,
+  "emoji_min": 4,
+  "emoji_max": 5
+}

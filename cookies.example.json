@@ -1,0 +1,20 @@
+[
+  {
+    "name": "c_user",
+    "value": "YOUR_FACEBOOK_USER_ID",
+    "domain": ".facebook.com",
+    "path": "/",
+    "secure": true,
+    "httpOnly": false,
+    "sameSite": "no_restriction"
+  },
+  {
+    "name": "xs",
+    "value": "YOUR_XS_COOKIE_VALUE",
+    "domain": ".facebook.com",
+    "path": "/",
+    "secure": true,
+    "httpOnly": true,
+    "sameSite": "no_restriction"
+  }
+]
