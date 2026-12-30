@@ -23,9 +23,9 @@ ENV HOME=/tmp \
 WORKDIR /app
 
 COPY requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt && \
-    apt-get update && \
-    apt-get install -y --no-install-recommends ca-certificates tzdata fonts-lohit-beng-bengali && \
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates tzdata libatomic1 fonts-lohit-beng-bengali && \
+    pip install --no-cache-dir -r requirements.txt && \
     python -m playwright install chromium --with-deps && \
     chmod -R a+rX /ms-playwright && \
     rm -rf /var/lib/apt/lists/* /root/.cache /tmp/*
